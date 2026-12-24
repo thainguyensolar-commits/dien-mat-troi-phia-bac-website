@@ -1,5 +1,5 @@
 ---
-const { title = 'Điện mặt trời Phía Bắc', description = 'Tư vấn, thiết kế và thi công điện mặt trời tại Thái Nguyên và khu vực lân cận.', image = '/images/logo-phia-bac.png', canonical } = Astro.props;
+const { title = 'Điện mặt trời Phía Bắc', description = 'Tư vấn, thiết kế và thi công điện mặt trời tại Thái Nguyên và khu vực lân cận.', image = '/images/logo-phia-bac.png', canonical, hideChrome = false } = Astro.props;
 const siteOrigin = Astro.site ?? new URL('https://dienmattroiphiabac.com');
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteOrigin).toString();
 import '../styles/global.css';
@@ -53,9 +53,9 @@ const schema = {
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body style={`--brand-primary: ${theme.primaryColor}; --base-font-size: ${theme.fontSizeBase}px; --hero-heading-size: ${theme.headingSize}px; --section-space: ${theme.sectionSpacing}px; --content-width: ${theme.containerWidth}px;`}>
-    <Header />
+    {!hideChrome && <Header />}
     <slot />
-    <Footer />
+    {!hideChrome && <Footer />}
     <div class="floating-actions" aria-label="Liên hệ nhanh">
       <a class="float-call" href={`tel:${site.company.phoneRaw}`} aria-label="Gọi điện">☎</a>
       <a class="float-zalo" href={site.company.zalo} target="_blank" rel="noopener" aria-label="Zalo">Z</a>
