@@ -397,3 +397,43 @@ body{font-size:var(--text-body);line-height:1.72;-webkit-font-smoothing:antialia
 .promo-installment{background:#f2f7ee}
 .promo-survey{background:#fff}
 @media(max-width:760px){.hero-promotions{padding:10px 0}.hero-promo-grid{grid-template-columns:1fr;gap:8px}.hero-promo{min-height:72px;padding:12px 14px}.hero-promo strong{font-size:11px}.hero-promo small{font-size:10px}}
+
+
+/* Additional sections: solutions, products, FAQ and service coverage */
+.solution-section,.product-section,.benefit-section,.faq-section{scroll-margin-top:100px}
+.solution-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.solution-card{overflow:hidden;background:#fff;border:1px solid #e1e9e0;border-radius:14px;box-shadow:0 6px 20px rgba(23,66,39,.05)}
+.solution-card .solution-image{display:block;width:100%;height:170px;object-fit:cover}
+.solution-body{padding:17px}
+.solution-body h3{margin:0 0 8px;font-size:16px;color:#174b32}
+.solution-body p{margin:0 0 13px;font-size:13px;line-height:1.65;color:#637269}
+.product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.product-card{overflow:hidden;border:1px solid #e1e9e0;border-radius:14px;background:#fff;box-shadow:0 6px 20px rgba(23,66,39,.045)}
+.product-card img{display:block;width:100%;height:155px;object-fit:cover}
+.product-body{padding:15px 16px 18px}
+.product-body h3{margin:0 0 7px;font-size:15px;color:#174b32}
+.product-body p{margin:0;font-size:12px;line-height:1.65;color:#647269}
+.benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.benefit-card{display:flex;align-items:flex-start;gap:13px;padding:18px;border:1px solid #e1e9e0;border-radius:12px;background:#fff}
+.benefit-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:11px;background:#edf5eb;color:#145a3a;font-size:20px}
+.benefit-card h3{margin:0 0 6px;font-size:14px;color:#174b32}
+.benefit-card p{margin:0;font-size:12px;line-height:1.6;color:#647269}
+.faq-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.faq-intro h2{margin:10px 0 12px;color:#174b32;font-size:clamp(25px,3vw,36px);line-height:1.25}
+.faq-intro p{margin:0 0 18px;color:#647269;font-size:14px;line-height:1.7}
+.faq-list{border-top:1px solid #dfe8de}
+.faq-item{border-bottom:1px solid #dfe8de}
+.faq-item button{display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;padding:17px 0;border:0;background:transparent;text-align:left;color:#263d2e;font-size:14px;font-weight:700;cursor:pointer}
+.faq-item button b{color:#17613e;font-size:20px;transition:transform .2s}
+.faq-item.is-open button b{transform:rotate(45deg)}
+.faq-answer{display:none;padding:0 30px 15px 0}
+.faq-item.is-open .faq-answer{display:block}
+.faq-answer p{margin:0;color:#647269;font-size:13px;line-height:1.75}
+.service-area-strip{padding:34px 0;background:#123f2c;color:#fff}
+.service-area-strip>.container{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.service-area-strip h2{max-width:540px;margin:7px 0 0;font-size:22px;line-height:1.35}
+.service-area-strip .section-kicker{color:#c7d9c8}
+.service-area-list{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;max-width:430px}
+.service-area-list span{padding:8px 12px;border:1px solid rgba(255,255,255,.25);border-radius:30px;color:#f4f8f2;font-size:12px}
+@media(max-width:900px){.solution-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.faq-layout{gap:26px}}
+@media(max-width:760px){.solution-grid,.product-grid{grid-template-columns:1fr 1fr;gap:10px}.solution-card .solution-image{height:125px}.solution-body{padding:12px}.solution-body h3,.product-body h3{font-size:13px}.solution-body p,.product-body p{font-size:11px}.product-card img{height:125px}.product-body{padding:12px}.benefit-grid{grid-template-columns:1fr 1fr;gap:10px}.benefit-card{padding:13px;gap:9px}.benefit-icon{width:32px;height:32px;flex-basis:32px;font-size:16px}.benefit-card h3{font-size:12px}.benefit-card p{font-size:11px}.faq-layout{grid-template-columns:1fr;gap:15px}.faq-item button{font-size:13px;padding:14px 0}.service-area-strip>.container{align-items:flex-start;flex-direction:column;gap:16px}.service-area-strip h2{font-size:19px}.service-area-list{justify-content:flex-start}.service-area-list span{font-size:11px}}
