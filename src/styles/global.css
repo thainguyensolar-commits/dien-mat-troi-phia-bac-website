@@ -347,3 +347,26 @@ body{font-size:var(--text-body);line-height:1.72;-webkit-font-smoothing:antialia
  .partner-card>strong{font-size:22px}
  .contact-section{padding:42px 0}
 }
+
+
+/* Partner wordmarks: clean, recognizable brand-color treatments */
+.partner-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:9px;min-height:150px;text-decoration:none;color:inherit;background:rgba(255,255,255,.96)}
+.partner-card:hover{text-decoration:none}
+.partner-wordmark{display:flex;align-items:center;justify-content:center;min-height:48px;line-height:1;font-weight:900;white-space:nowrap}
+.partner-card>span{font-size:11px;color:#526257;font-weight:650}
+.partner-card>small{font-size:9px;color:#8a968d;letter-spacing:.2px}
+.partner-longi{font-size:36px;color:#d71920;letter-spacing:-2px;font-style:normal}
+.partner-solar{display:block;margin-left:5px;margin-top:15px;font-size:10px;letter-spacing:1.4px;color:#333}
+.partner-tcl{gap:8px;font-size:29px;letter-spacing:-1px;color:#e51b2b}
+.tcl-symbol{display:inline-flex;align-items:center;justify-content:center;background:#e51b2b;color:#fff;border-radius:4px;padding:7px 8px;letter-spacing:-1px}
+.tcl-solar{font-size:13px;letter-spacing:2px;color:#252b31}
+.partner-solax{gap:8px;font-size:25px;color:#242424;letter-spacing:-1px}
+.partner-solax>span:last-child{display:flex;flex-direction:column;gap:3px}
+.partner-solax small{font-size:8px;letter-spacing:2.5px;color:#777}
+.solax-mark{font-size:42px;font-weight:950;font-style:italic;line-height:.9;color:#ef6b25;text-shadow:2px 0 #f3bd26}
+.partner-deye{font-size:34px;letter-spacing:2px;color:#075db5}
+.partner-goodwe{font-size:30px;letter-spacing:-1px;color:#1685b9}
+.partner-goodwe span{color:#62b33e}
+.partner-bk{font-size:23px;letter-spacing:.5px;color:#1c6849}
+.bk-mark{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border-radius:8px;background:#1c6849;color:#fff;font-size:17px;letter-spacing:-1px}
+@media(max-width:760px){.partner-card{min-height:132px}.partner-wordmark{min-height:42px}}
