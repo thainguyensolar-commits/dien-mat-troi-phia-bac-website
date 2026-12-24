@@ -10,10 +10,13 @@ import theme from '../data/theme.json';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
-  name: site.company.brand,
+  name: site.company.name,
+  alternateName: site.company.brand,
   legalName: site.company.name,
   url: site.company.website,
   telephone: '+84986459136',
+  description: site.company.description,
+  hasMap: site.company.map,
   slogan: site.company.slogan,
   address: {
     '@type': 'PostalAddress',
@@ -22,7 +25,7 @@ const schema = {
     addressCountry: 'VN'
   },
   areaServed: site.serviceAreas.map((name) => ({ '@type': 'AdministrativeArea', name })),
-  sameAs: [site.company.facebook, site.company.youtube]
+  sameAs: [site.company.facebook, site.company.youtube, 'https://www.tiktok.com/@tne_media']
 };
 ---
 <!doctype html>
