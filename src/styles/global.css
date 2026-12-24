@@ -382,3 +382,18 @@ body{font-size:var(--text-body);line-height:1.72;-webkit-font-smoothing:antialia
 .partner-logo-bk{max-width:175px}
 .brand img{width:112px;height:76px;object-fit:contain}
 @media(max-width:760px){.partner-card{min-height:125px;padding:15px}.partner-logo{max-width:140px;height:46px}.partner-name{font-size:17px}.brand img{width:92px;height:66px}}
+
+
+/* Promotion strips below the hero */
+.hero-promotions{position:relative;z-index:2;margin-top:-1px;background:#f5f8f3;padding:18px 0}
+.hero-promo-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-promo{display:flex;align-items:center;gap:14px;min-height:88px;padding:17px 20px;border-radius:12px;text-decoration:none!important;border:1px solid #dce8da;transition:transform .2s,box-shadow .2s}
+.hero-promo:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(20,90,58,.1)}
+.hero-promo>span:nth-child(2){display:flex;flex-direction:column;gap:4px;flex:1}
+.hero-promo strong{font-size:13px;letter-spacing:.3px;color:#174b32}
+.hero-promo small{font-size:11px;line-height:1.5;color:#637269}
+.hero-promo> b{font-size:19px;color:#174b32}
+.promo-icon{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border-radius:50%;font-size:21px;font-weight:800;background:#fff;color:#145a3a}
+.promo-installment{background:#f2f7ee}
+.promo-survey{background:#fff}
+@media(max-width:760px){.hero-promotions{padding:10px 0}.hero-promo-grid{grid-template-columns:1fr;gap:8px}.hero-promo{min-height:72px;padding:12px 14px}.hero-promo strong{font-size:11px}.hero-promo small{font-size:10px}}
