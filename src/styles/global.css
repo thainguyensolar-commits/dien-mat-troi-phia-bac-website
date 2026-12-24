@@ -299,3 +299,51 @@ body{font-size:var(--text-body);line-height:1.72;-webkit-font-smoothing:antialia
  .hero-actions{align-items:stretch}
  .hero-actions .btn{width:100%}
 }
+
+
+/* Visual refinement: soft photo backgrounds, restrained borders and tighter rhythm */
+.section{padding:58px 0}
+.section-heading{margin-bottom:26px}
+.section-heading h2,.about-copy h2{margin:9px 0 11px}
+.section-heading>p{margin:0 auto;max-width:680px}
+.calculator-section{background:linear-gradient(110deg,rgba(246,249,245,.97),rgba(239,246,239,.94)),url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80') center/cover}
+.partner-section{position:relative;isolation:isolate;background:linear-gradient(rgba(246,249,246,.94),rgba(246,249,246,.96)),url('https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1800&q=80') center/cover}
+.about-section{background:linear-gradient(110deg,#fff 0%,#f8faf7 100%)}
+.process-section{background:linear-gradient(rgba(241,246,240,.94),rgba(241,246,240,.96)),url('https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1800&q=80') center/cover}
+.news-section{background:linear-gradient(rgba(255,255,255,.94),rgba(249,251,248,.96)),url('https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1800&q=80') center/cover}
+.package-section{background:linear-gradient(rgba(242,247,241,.94),rgba(236,243,235,.96)),url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1800&q=80') center/cover}
+.partner-card{min-height:128px;padding:18px 18px 16px;border:1px solid #dce7dc;border-radius:13px;box-shadow:0 5px 18px rgba(28,74,45,.045);transition:border-color .2s,transform .2s,box-shadow .2s}
+.partner-card:hover{border-color:#a9c9ad;transform:translateY(-3px);box-shadow:0 12px 26px rgba(28,74,45,.09)}
+.partner-card>strong{display:flex;align-items:center;min-height:38px;font-size:25px;font-weight:900;letter-spacing:.1px}
+.partner-card>b{font-size:11px}
+.partner-card>span{font-size:10px}
+.partner-longi{font-style:italic;letter-spacing:-1.2px!important}
+.partner-tcl{letter-spacing:1.2px!important}
+.partner-solax{font-style:italic;letter-spacing:1.5px!important}
+.partner-deye{letter-spacing:1.3px!important}
+.partner-goodwe{letter-spacing:1px!important}
+.partner-bk{letter-spacing:.4px!important}
+.process-grid.process-four{gap:13px}
+.process-step{position:relative;isolation:isolate;overflow:hidden;min-height:190px;padding:22px 18px;border:1px solid rgba(205,222,207,.9);border-radius:14px;background:#fff;box-shadow:0 7px 22px rgba(23,66,39,.06)}
+.process-step:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--step-image) center/cover;opacity:.22;transition:transform .35s,opacity .35s}
+.process-step:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(246,250,245,.84))}
+.process-step:hover{border-color:#a9c9ad;box-shadow:0 12px 28px rgba(23,66,39,.11);transform:translateY(-3px)}
+.process-step>span{font-size:27px;color:#8eaf8d;margin-bottom:22px}
+.process-step h3{font-size:12px;letter-spacing:.5px}
+.process-step p{font-size:11px;line-height:1.6}
+.calculator-result,.package-card,.post-card,.about-visual>img{border:1px solid #e0e9df}
+.package-card{border-color:#dbe6da;box-shadow:0 7px 22px rgba(23,66,39,.045)}
+.package-card.is-featured{border:1.5px solid #7eaa86}
+.post-card{border:1px solid #e2e9e1;border-radius:15px;overflow:hidden;box-shadow:0 5px 20px rgba(23,66,39,.045)}
+.about-points span{border:1px solid #e4ece2;border-radius:9px;padding:9px 10px;background:#fbfdfb}
+.contact-section{padding:58px 0}
+@media(max-width:760px){
+ .section{padding:42px 0}
+ .section-heading{margin-bottom:20px}
+ .process-grid.process-four{grid-template-columns:1fr 1fr}
+ .process-step{min-height:160px;padding:17px 14px}
+ .partner-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .partner-card{min-height:110px;padding:14px}
+ .partner-card>strong{font-size:22px}
+ .contact-section{padding:42px 0}
+}
