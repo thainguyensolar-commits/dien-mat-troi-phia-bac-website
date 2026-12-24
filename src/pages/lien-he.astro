@@ -1,7 +1,0 @@
----
-import BaseLayout from '../layouts/BaseLayout.astro';
-import site from '../data/site.json';
----
-<BaseLayout title="Liên hệ Điện mặt trời Phía Bắc | 0986 459 136" description="Liên hệ Điện mặt trời Phía Bắc tại 766 Dương Tự Minh, Quan Triều, Thái Nguyên để được tư vấn giải pháp điện mặt trời.">
-  <main><section class="inner-hero"><div class="container"><div class="section-kicker section-kicker-light">Liên hệ</div><h1>Kết nối để được tư vấn theo công trình</h1><p>Gửi hóa đơn điện và ảnh mái nhà để được trao đổi phương án sơ bộ.</p></div></section><section class="section"><div class="container contact-page-grid"><div class="contact-details"><h2>Điện mặt trời Phía Bắc</h2><p><strong>Đơn vị:</strong> {site.company.name}</p><p><strong>Hotline:</strong> <a href={`tel:${site.company.phoneRaw}`}>{site.company.phone}</a></p><p><strong>Địa chỉ:</strong> {site.company.address}</p><p><strong>Zalo:</strong> <a href={site.company.zalo} target="_blank" rel="noopener">Nhắn tin tư vấn</a></p><p><strong>Facebook:</strong> <a href={site.company.facebook} target="_blank" rel="noopener">Trang Facebook</a></p><a class="btn btn-dark" href={site.company.map} target="_blank" rel="noopener">Mở Google Maps →</a></div><div class="map-frame"><iframe title="Bản đồ Điện mặt trời Phía Bắc" src="https://www.google.com/maps?q=766%20Duong%20Tu%20Minh%2C%20Quan%20Trieu%2C%20Thai%20Nguyen&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div></section></main>
-</BaseLayout>

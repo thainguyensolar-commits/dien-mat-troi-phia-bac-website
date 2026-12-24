@@ -1,7 +1,0 @@
----
-import BaseLayout from '../layouts/BaseLayout.astro';
-import site from '../data/site.json';
----
-<BaseLayout title="Thiết bị điện mặt trời | Điện mặt trời Phía Bắc" description="Tư vấn tấm pin năng lượng mặt trời, biến tần, pin lưu trữ, tủ điện và phụ kiện theo phương án kỹ thuật.">
-  <main><section class="inner-hero"><div class="container"><div class="section-kicker section-kicker-light">Thiết bị & sản phẩm</div><h1>Thiết bị phù hợp với từng hệ thống</h1><p>Danh mục thiết bị được tư vấn theo công suất, điều kiện công trình, khả năng tương thích và chính sách bảo hành.</p></div></section><section class="section"><div class="container"><div class="product-grid">{site.products.map((item)=><article class="product-card"><img src={item.image} alt={item.title}/><div><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div></div></section><section class="section section-light"><div class="container content-narrow prose"><h2>Kiểm tra gì trước khi chọn thiết bị?</h2><ul><li>Thông số kỹ thuật và model cụ thể.</li><li>Khả năng tương thích giữa tấm pin, biến tần và pin lưu trữ.</li><li>Điều kiện lắp đặt, bảo vệ và vận hành.</li><li>Thời hạn, phạm vi và đơn vị chịu trách nhiệm bảo hành.</li></ul><a class="btn btn-dark" href="/#contact">Nhận tư vấn cấu hình →</a></div></section></main>
-</BaseLayout>
