@@ -1,0 +1,106 @@
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: posts
+    label: Bài viết
+    type: collection
+    path: src/content/posts
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, pubDate, draft]
+      primary: title
+      sort: [pubDate, title]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Tiêu đề bài viết
+        type: string
+        required: true
+      - name: description
+        label: Mô tả ngắn
+        type: text
+      - name: pubDate
+        label: Ngày đăng
+        type: date
+      - name: slug
+        label: Đường dẫn bài viết
+        type: string
+        required: true
+      - name: category
+        label: Danh mục
+        type: string
+      - name: cover
+        label: Ảnh đại diện
+        type: image
+      - name: draft
+        label: Bản nháp
+        type: boolean
+      - name: body
+        label: Nội dung bài viết
+        type: rich-text
+
+  - name: projects
+    label: Công trình đã thi công
+    type: collection
+    path: src/content/projects
+    filename: "{primary}.md"
+    view:
+      fields: [title, location, capacity, draft]
+      primary: title
+    fields:
+      - name: title
+        label: Tên công trình
+        type: string
+        required: true
+      - name: slug
+        label: Đường dẫn
+        type: string
+        required: true
+      - name: location
+        label: Địa điểm
+        type: string
+      - name: capacity
+        label: Công suất hệ thống
+        type: string
+      - name: description
+        label: Mô tả
+        type: text
+      - name: cover
+        label: Ảnh công trình
+        type: image
+      - name: draft
+        label: Bản nháp
+        type: boolean
+      - name: body
+        label: Nội dung chi tiết
+        type: rich-text
+
+  - name: appearance
+    label: Giao diện website
+    type: file
+    path: src/data/theme.json
+    fields:
+      - name: primaryColor
+        label: Màu chủ đạo
+        type: string
+        description: "Mã màu HEX, ví dụ #145a3a"
+      - name: fontSizeBase
+        label: Cỡ chữ nội dung (px)
+        type: number
+      - name: headingSize
+        label: Cỡ chữ tiêu đề lớn (px)
+        type: number
+      - name: sectionSpacing
+        label: Khoảng cách giữa các phần (px)
+        type: number
+      - name: containerWidth
+        label: Chiều rộng nội dung tối đa (px)
+        type: number
+
+settings:
+  content:
+    merge: true
