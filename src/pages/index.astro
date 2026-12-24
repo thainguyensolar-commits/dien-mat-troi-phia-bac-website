@@ -1,58 +1,150 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import site from '../data/site.json';
-import { getCollection } from 'astro:content';
-const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0,3);
-const faqSchema = { '@context':'https://schema.org', '@type':'FAQPage', mainEntity: site.faqs.map((f) => ({ '@type':'Question', name:f.question, acceptedAnswer:{ '@type':'Answer', text:f.answer } })) };
 ---
-<BaseLayout title="Điện mặt trời Phía Bắc | Tư vấn, thiết kế & thi công tại Thái Nguyên" description="Điện mặt trời Phía Bắc tư vấn, thiết kế và thi công điện mặt trời cho hộ gia đình, nhà trọ, doanh nghiệp và nhà xưởng tại Thái Nguyên và khu vực lân cận." image={site.hero.image}>
+<BaseLayout title="Điện Mặt Trời Phía Bắc | Tự chủ nguồn điện – Giảm chi phí điện tại Thái Nguyên" description="Thi công trọn gói điện mặt trời cho hộ gia đình, nhà trọ và nhà xưởng tại Thái Nguyên. Khảo sát miễn phí, tư vấn cấu hình phù hợp." image={site.hero.image}>
   <main>
     <section class="hero" style={`--hero-image:url('${site.hero.image}')`}>
       <div class="hero-shade"></div>
       <div class="container hero-content">
-        <div class="eyebrow"><span></span>{site.hero.eyebrow}</div>
-        <h1 set:html={site.hero.title}></h1>
-        <p>{site.hero.description}</p>
-        <div class="hero-actions"><a class="btn btn-gold" href="#contact">{site.hero.primaryLabel} <span>↗</span></a><a class="btn btn-outline" href="#solutions">{site.hero.secondaryLabel}</a></div>
-        <div class="hero-caption"><span class="caption-line"></span><span>Khảo sát đúng · Thiết kế phù hợp · Thi công an toàn</span></div>
+        <div class="eyebrow"><span></span>GIẢI PHÁP ĐIỆN MẶT TRỜI TẠI THÁI NGUYÊN</div>
+        <h1>TỰ CHỦ NGUỒN ĐIỆN<br/><em>GIẢM TỚI 80% HÓA ĐƠN</em></h1>
+        <p>Thi công trọn gói điện mặt trời cho hộ gia đình, nhà trọ &amp; nhà xưởng tại Thái Nguyên.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#packages">TRẢ GÓP 0% LÃI SUẤT <span>↗</span></a>
+          <a class="btn btn-outline" href="#packages">XEM GÓI</a>
+          <a class="btn btn-outline" href="https://zalo.me/0986459136" target="_blank" rel="noopener">KHẢO SÁT MÁI MIỄN PHÍ</a>
+        </div>
+        <div class="hero-caption"><span class="caption-line"></span><span>Năng lượng sạch – Cuộc sống xanh</span></div>
       </div>
       <div class="hero-orbit"></div>
     </section>
 
-    <section class="trust-strip"><div class="container trust-grid">{site.trust.map((item) => <div class="trust-item"><strong>{item.value}</strong><span>{item.label}</span></div>)}</div></section>
+    <section class="trust-strip"><div class="container trust-grid">
+      <div class="trust-item"><strong>10 năm</strong><span>Bảo hành hệ thống*</span></div>
+      <div class="trust-item"><strong>~3 năm</strong><span>Hoàn vốn tham khảo*</span></div>
+      <div class="trust-item"><strong>0%</strong><span>Hỗ trợ trả góp*</span></div>
+      <div class="trust-item"><strong>100%</strong><span>Khảo sát miễn phí</span></div>
+    </div></section>
+    <p class="disclaimer trust-disclaimer">* Chính sách bảo hành, điều kiện trả góp và thời gian hoàn vốn phụ thuộc thiết bị, hồ sơ và phương án thực tế. Vui lòng xác nhận khi nhận báo giá.</p>
+
+    <section class="section calculator-section" id="calculator">
+      <div class="container calculator-layout">
+        <div class="calculator-copy">
+          <div class="section-kicker">CÔNG CỤ ƯỚC TÍNH NHANH</div>
+          <h2>Tính nhanh công suất phù hợp</h2>
+          <p>Kéo thanh tiền điện hàng tháng để ước tính hệ thống nên lắp. Kết quả chỉ mang tính tham khảo, cần khảo sát mái và phụ tải để chốt cấu hình.</p>
+          <label class="calc-label" for="billRange">Tiền điện trung bình / tháng</label>
+          <div class="calc-value" id="billValue">3.000.000 đ</div>
+          <input id="billRange" class="bill-range" type="range" min="1000000" max="12000000" step="500000" value="3000000"/>
+          <div class="range-labels"><span>1 triệu</span><span>12 triệu</span></div>
+          <div class="calc-label">Mức sử dụng ban ngày</div>
+          <div class="usage-switch" role="group" aria-label="Mức sử dụng điện ban ngày">
+            <button type="button" data-usage="low" class="is-active" aria-pressed="true">Ít (Gia đình)</button>
+            <button type="button" data-usage="high" aria-pressed="false">Nhiều (Kinh doanh)</button>
+          </div>
+          <small class="calc-note">* Ước tính tham khảo theo bức xạ khu vực Thái Nguyên (~3,6 giờ nắng đỉnh/ngày), giá điện và tỷ lệ tự sử dụng giả định.</small>
+        </div>
+        <div class="calculator-result">
+          <div class="result-heading"><span>KẾT QUẢ ƯỚC TÍNH</span><b id="calcMode">Hộ gia đình</b></div>
+          <div class="result-main"><span>Công suất gợi ý</span><strong id="calcKw">7 kWp</strong></div>
+          <div class="result-grid">
+            <div><span>Tiết kiệm / tháng</span><strong id="calcSaving">~2,2 triệu đ</strong></div>
+            <div><span>Sản lượng / tháng</span><strong id="calcKwh">~756 kWh</strong></div>
+            <div><span>Diện tích mái cần</span><strong id="calcArea">~35 m²</strong></div>
+          </div>
+          <a class="btn btn-dark calc-cta" href="https://zalo.me/0986459136" target="_blank" rel="noopener">NHẬN BÁO GIÁ HỆ NÀY <span>→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section partner-section section-light" id="partners">
+      <div class="container">
+        <div class="section-heading"><div class="section-kicker">ĐỐI TÁC THIẾT BỊ CHIẾN LƯỢC</div><h2>Thiết bị chính hãng, đồng bộ hiệu suất cao</h2><p>Lựa chọn thiết bị theo cấu hình, nhu cầu lưu trữ và điều kiện bảo hành của từng công trình.</p></div>
+        <div class="partner-grid">
+          <div class="partner-card"><strong class="partner-longi">LONGi</strong><b>LONGi Solar</b><span>Tấm quang năng</span></div>
+          <div class="partner-card"><strong class="partner-tcl">TCL SOLAR</strong><b>TCL Solar</b><span>Tấm quang năng</span></div>
+          <div class="partner-card"><strong class="partner-solax">SolaX</strong><b>SolaX Power</b><span>Inverter &amp; Lưu trữ</span></div>
+          <div class="partner-card"><strong class="partner-deye">Deye</strong><b>Deye</b><span>Inverter &amp; Lưu trữ</span></div>
+          <div class="partner-card"><strong class="partner-goodwe">GOODWE</strong><b>GoodWe</b><span>Inverter &amp; Lưu trữ</span></div>
+          <div class="partner-card"><strong class="partner-bk">BK BATTECH</strong><b>BK Battech</b><span>Pin lưu trữ điện</span></div>
+        </div>
+      </div>
+    </section>
 
     <section class="section about-section" id="about">
       <div class="container about-grid">
-        <div class="about-visual"><img src={site.about.image} alt={site.about.imageAlt} loading="lazy"/><div class="about-stamp"><span>PHÍA BẮC</span><strong>Năng lượng sạch</strong><small>Đồng hành cùng bạn</small></div><div class="visual-outline"></div></div>
-        <div class="about-copy"><div class="section-kicker">{site.about.eyebrow}</div><h2>{site.about.title}</h2><p>{site.about.body}</p><p>{site.about.body2}</p><div class="about-points"><span><i>✓</i> Tư vấn theo nhu cầu thực tế</span><span><i>✓</i> Rõ cấu hình và chi phí</span><span><i>✓</i> Chú trọng an toàn thi công</span><span><i>✓</i> Hỗ trợ sau lắp đặt</span></div><a class="text-link" href="#contact">Trao đổi với đội ngũ tư vấn <b>→</b></a></div>
+        <div class="about-visual"><img src={site.about.image} alt="Hệ thống điện mặt trời áp mái tại Thái Nguyên" loading="lazy"/><div class="about-stamp"><span>ĐIỆN MẶT TRỜI</span><strong>PHÍA BẮC</strong><small>Năng lượng sạch – Cuộc sống xanh</small></div><div class="visual-outline"></div></div>
+        <div class="about-copy"><div class="section-kicker">ĐIỆN MẶT TRỜI PHÍA BẮC</div><h2>Giải pháp điện mặt trời cho hộ gia đình, nhà trọ &amp; nhà xưởng</h2><p>Chuyên tư vấn, thiết kế và thi công điện mặt trời tại Thái Nguyên &amp; khu vực lân cận. Chúng tôi hướng tới phương án phù hợp với hóa đơn điện, hiện trạng mái, nhu cầu sử dụng và ngân sách đầu tư.</p><div class="about-points">
+          <span><i>✓</i> Khảo sát chuẩn xác theo nhu cầu thực tế</span><span><i>✓</i> Thiết bị chính hãng, nguồn gốc minh bạch</span><span><i>✓</i> Thi công gọn đẹp, an toàn dài lâu</span><span><i>✓</i> Bảo hành, hỗ trợ tại địa phương</span>
+        </div><a class="text-link" href="https://zalo.me/0986459136">GỌI KHẢO SÁT MIỄN PHÍ <b>→</b></a></div>
       </div>
     </section>
 
-    <section class="section section-light" id="solutions">
-      <div class="container"><div class="section-heading"><div class="section-kicker">Giải pháp theo nhu cầu</div><h2>Mỗi công trình cần một phương án phù hợp</h2><p>Không có một cấu hình cố định cho tất cả. Hãy bắt đầu từ nhu cầu sử dụng điện và điều kiện thực tế của công trình.</p></div>
-        <div class="solution-grid">{site.solutions.map((item, i) => <article class="solution-card"><div class="solution-image"><img src={item.image} alt={item.alt} loading="lazy"/><span>0{i+1}</span></div><div class="solution-body"><h3>{item.title}</h3><p>{item.description}</p><a href="#contact">Tìm hiểu giải pháp <b>↗</b></a></div></article>)}</div>
+    <section class="section process-section section-light" id="process">
+      <div class="container"><div class="section-heading"><div class="section-kicker">QUY TRÌNH TRIỂN KHAI</div><h2>Quy trình 4 bước gọn nhẹ</h2><p>Rõ ràng từ khâu tiếp nhận thông tin đến bàn giao và hướng dẫn sử dụng.</p></div>
+        <div class="process-grid process-four">
+          <article class="process-step"><span>01</span><h3>TIẾP NHẬN</h3><p>Xem hóa đơn điện, tư vấn sơ bộ.</p></article>
+          <article class="process-step"><span>02</span><h3>KHẢO SÁT</h3><p>Đo mái thực tế, báo giá chi tiết.</p></article>
+          <article class="process-step"><span>03</span><h3>THI CÔNG</h3><p>Lắp đặt an toàn, nghiệm thu kỹ.</p></article>
+          <article class="process-step"><span>04</span><h3>BÀN GIAO</h3><p>Hướng dẫn dùng &amp; bảo hành dài hạn.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="products"><div class="container"><div class="section-heading"><div class="section-kicker">Thiết bị & công nghệ</div><h2>Chọn thiết bị đúng với bài toán sử dụng</h2><p>Thông số và thương hiệu cụ thể được xác nhận trong phương án kỹ thuật và báo giá của từng công trình.</p></div><div class="product-grid">{site.products.map((item) => <article class="product-card"><img src={item.image} alt={item.title} loading="lazy"/><div><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div></div></section>
+    <section class="section news-section" id="news">
+      <div class="container"><div class="section-heading"><div class="section-kicker">TIN TỨC &amp; KINH NGHIỆM THỰC TẾ</div><h2>Thông tin hữu ích trước khi đầu tư</h2><p>Cập nhật kiến thức về lựa chọn công suất, pin lưu trữ và hiệu quả hệ thống.</p></div>
+        <div class="post-grid">
+          <article class="post-card"><a href="/blog/"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Điện mặt trời mái nhà" loading="lazy"/><div class="post-content"><span>18/12/2026 · Thái Nguyên</span><h3>Nên lắp điện mặt trời 5kWp hay 10kWp?</h3><p>Chọn đúng công suất theo hóa đơn điện để tối ưu hiệu quả đầu tư.</p><b>Đọc bài viết →</b></div></a></article>
+          <article class="post-card"><a href="/blog/"><img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Pin lưu trữ điện" loading="lazy"/><div class="post-content"><span>14/12/2026 · Lưu trữ</span><h3>Pin lưu trữ cho nhà trọ &amp; cửa hàng</h3><p>Khi nào nên đầu tư pin lưu trữ và cần chọn dung lượng ra sao?</p><b>Đọc bài viết →</b></div></a></article>
+          <article class="post-card"><a href="/blog/"><img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Điện mặt trời nhà xưởng" loading="lazy"/><div class="post-content"><span>09/12/2026 · Nhà xưởng</span><h3>Hoàn vốn điện mặt trời mái tôn nhà xưởng</h3><p>Đánh giá phụ tải ban ngày, kết cấu mái và hiệu quả đầu tư.</p><b>Đọc bài viết →</b></div></a></article>
+        </div>
+      </div>
+    </section>
 
-    <section class="section package-section section-light" id="packages"><div class="container"><div class="section-heading"><div class="section-kicker">Gói đầu tư tham khảo</div><h2>Ước lượng ban đầu theo hóa đơn điện</h2><p>Các mức dưới đây là dữ liệu tham khảo đã được cung cấp, không phải báo giá cố định hay cam kết sản lượng.</p></div><div class="package-grid">{site.packages.map((item) => <article class:list={['package-card', item.featured && 'is-featured']}><div class="package-top"><span>{item.name}</span>{item.featured && <b>Tham khảo phổ biến</b>}</div><h3>{item.title}</h3><div class="package-price">{item.price}</div><div class="package-details"><div><span>Hóa đơn điện</span><strong>{item.bill}</strong></div><div><span>Sản lượng tham khảo</span><strong>{item.production}</strong></div></div><p>{item.note}</p><a class="btn btn-package" href="#contact">Yêu cầu khảo sát <span>→</span></a></article>)}</div><p class="disclaimer">* Giá, công suất, sản lượng, thời gian hoàn vốn và thiết bị phụ thuộc khảo sát, điều kiện mái, bức xạ, phụ tải, thời điểm báo giá và cấu hình thực tế.</p></div></section>
+    <section class="section package-section section-light" id="packages">
+      <div class="container"><div class="section-heading"><div class="section-kicker">BẢNG GIÁ &amp; GÓI COMBO</div><h2>Gói combo lắp đặt phổ biến</h2><p>Liên hệ trực tiếp để nhận báo giá chuẩn theo mái nhà và nhu cầu sử dụng điện của bạn.</p></div>
+        <div class="package-grid package-three">
+          <article class="package-card"><div class="package-top"><span>HỘ GIA ĐÌNH</span></div><h3>Combo 5kWp</h3><div class="package-price">Liên hệ báo giá</div><div class="package-details"><div><span>Hóa đơn tham khảo</span><strong>1,5–3 triệu/tháng</strong></div></div><p>✓ Pin LONGi / TCL chính hãng<br/>✓ Tư vấn theo mái và phụ tải<br/>✓ Chính sách bảo hành rõ ràng</p><a class="btn btn-package" href="https://zalo.me/0986459136" target="_blank" rel="noopener">TƯ VẤN GÓI 5kWp <span>→</span></a></article>
+          <article class="package-card is-featured"><div class="package-top"><span>NHÀ TRỌ &amp; KINH DOANH</span><b>BÁN CHẠY NHẤT</b></div><h3>Combo lưu trữ 10kWp</h3><div class="package-price">Hỗ trợ trả góp 0%*</div><div class="package-details"><div><span>Thiết bị</span><strong>SolaX / Deye / GoodWe</strong></div></div><p>✓ Phương án có pin lưu trữ BK Battech<br/>✓ Tính toán theo phụ tải thực tế<br/>✓ Tư vấn phương án dự phòng</p><a class="btn btn-package" href="https://zalo.me/0986459136" target="_blank" rel="noopener">TƯ VẤN GÓI 10kWp <span>→</span></a></article>
+          <article class="package-card"><div class="package-top"><span>DOANH NGHIỆP</span></div><h3>Combo 20kWp+</h3><div class="package-price">Thiết kế riêng</div><div class="package-details"><div><span>Ứng dụng</span><strong>Nhà xưởng, cơ sở sản xuất</strong></div></div><p>✓ Khảo sát kết cấu mái tôn<br/>✓ Tối ưu điện dùng giờ cao điểm<br/>✓ Phương án bảo trì định kỳ</p><a class="btn btn-package" href="https://zalo.me/0986459136" target="_blank" rel="noopener">TƯ VẤN NHÀ XƯỞNG <span>→</span></a></article>
+        </div>
+        <p class="disclaimer">* Trả góp, thời hạn bảo hành, mức tiết kiệm và thời gian hoàn vốn được xác nhận theo chương trình và cấu hình cụ thể tại thời điểm tư vấn.</p>
+      </div>
+    </section>
 
-    <section class="section"><div class="container"><div class="section-heading"><div class="section-kicker">Giá trị triển khai</div><h2>Không chỉ là tấm pin trên mái nhà</h2><p>Hiệu quả hệ thống phụ thuộc vào lựa chọn thiết bị, thiết kế, thi công và cách sử dụng điện.</p></div><div class="benefit-grid">{site.benefits.map((item,i) => <article class="benefit-card"><div class="benefit-icon">{['↘','⌂','◈','✓','↻','☼'][i]}</div><div><h3>{item.title}</h3><p>{item.description}</p></div></article>)}</div></div></section>
-
-    <section class="section process-section section-light" id="process"><div class="container"><div class="section-heading"><div class="section-kicker">Quy trình triển khai</div><h2>Rõ từng bước trước khi đưa hệ thống vào vận hành</h2><p>Khách hàng được trao đổi về cấu hình, phạm vi công việc và điều kiện thực hiện trước khi ký kết.</p></div><div class="process-grid">{site.process.map((step) => <article class="process-step"><span>{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}</div></div></section>
-
-    <section class="section project-section" id="projects"><div class="container project-grid"><div><div class="section-kicker">Công trình & năng lực</div><h2>Minh bạch hình ảnh, thông số và phạm vi công việc</h2><p>Chúng tôi ưu tiên cập nhật ảnh công trình thực tế, thông tin thiết bị và nội dung đã được xác nhận. Bộ ảnh dưới đây chỉ mang tính minh họa, không đại diện cho dự án đã thi công của công ty.</p><a class="btn btn-dark" href="#contact">Trao đổi về công trình của bạn <span>↗</span></a></div><div class="project-photo-grid"><img src="https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=900&q=85" alt="Ảnh minh họa hệ thống điện mặt trời" loading="lazy"/><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=700&q=85" alt="Ảnh minh họa tấm pin mặt trời" loading="lazy"/><img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=700&q=85" alt="Ảnh minh họa điện mặt trời quy mô lớn" loading="lazy"/></div></div></section>
-
-    <section class="section service-area-section"><div class="container service-area-wrap"><div><div class="section-kicker">Khu vực tiếp nhận tư vấn</div><h2>Đồng hành từ Thái Nguyên đến các tỉnh lân cận</h2><p>Điểm liên hệ của Điện mặt trời Phía Bắc đặt tại Quan Triều, Thái Nguyên. Với các địa phương khác, công ty tiếp nhận nhu cầu và xác nhận khả năng khảo sát, triển khai theo từng công trình thực tế.</p><a class="text-link" href="/lien-he/">Thông tin liên hệ & chỉ đường →</a></div><div class="area-chips">{site.serviceAreas.map((area, i) => <span><b>0{i+1}</b>{area}</span>)}</div></div></section>
-
-    <section class="section section-light" id="faq"><div class="container faq-layout"><div><div class="section-kicker">Giải đáp trước khi đầu tư</div><h2>Câu hỏi khách hàng thường quan tâm</h2><p>Thông tin tư vấn cần căn cứ trên hiện trạng và nhu cầu của từng công trình.</p></div><div class="faq-list">{site.faqs.map((item) => <article class="faq-item"><button type="button" data-faq-button aria-expanded="false"><span>{item.question}</span><b>+</b></button><div class="faq-answer"><p>{item.answer}</p></div></article>)}</div></div></section>
-
-    <section class="contact-section" id="contact"><div class="container contact-grid"><div class="contact-copy"><div class="section-kicker section-kicker-light">Kết nối với Điện mặt trời Phía Bắc</div><h2>Bắt đầu bằng một buổi tư vấn phù hợp với công trình của bạn.</h2><p>Gửi hóa đơn điện, ảnh mái nhà hoặc nhu cầu sử dụng. Đội ngũ sẽ tiếp nhận thông tin để trao đổi phương án sơ bộ.</p><div class="contact-methods"><a href={`tel:${site.company.phoneRaw}`}><span>☎</span><div><small>Hotline tư vấn</small><strong>{site.company.phone}</strong></div></a><a href={site.company.zalo} target="_blank" rel="noopener"><span>Z</span><div><small>Trao đổi qua Zalo</small><strong>Gửi ảnh mái nhà & hóa đơn điện</strong></div></a><a href={site.company.map} target="_blank" rel="noopener"><span>⌖</span><div><small>Địa chỉ</small><strong>{site.company.address}</strong></div></a></div></div>
-      <form class="lead-form" id="leadForm"><div class="form-heading"><span>ĐĂNG KÝ TƯ VẤN</span><h3>Để lại thông tin liên hệ</h3><p>Thông tin sẽ được sao chép để bạn gửi trực tiếp qua Zalo.</p></div><label>Họ và tên<input name="name" required placeholder="Nhập họ tên" autocomplete="name"/></label><label>Số điện thoại<input name="phone" type="tel" required placeholder="Nhập số điện thoại" autocomplete="tel"/></label><label>Nhu cầu<select name="need"><option>Điện mặt trời hộ gia đình</option><option>Điện mặt trời nhà trọ</option><option>Điện mặt trời cửa hàng / doanh nghiệp</option><option>Điện mặt trời nhà xưởng</option><option>Hệ thống có pin lưu trữ</option><option>Khác</option></select></label><label>Thông tin thêm<textarea name="note" rows="3" placeholder="Hóa đơn điện, diện tích mái, khu vực lắp đặt..."></textarea></label><button type="submit" class="btn btn-gold form-submit">Sao chép & mở Zalo <span>↗</span></button><p class="form-status" data-form-status aria-live="polite"></p><small class="privacy-note">Không nhập thông tin nhạy cảm. Vui lòng kiểm tra nội dung trước khi gửi.</small></form>
+    <section class="contact-section" id="contact"><div class="container contact-grid">
+      <div class="contact-copy"><div class="section-kicker section-kicker-light">LIÊN HỆ ĐIỆN MẶT TRỜI PHÍA BẮC</div><h2>Cần tư vấn nhanh?</h2><p>Gửi hóa đơn điện hoặc hình ảnh mái nhà để được tư vấn phương án sơ bộ.</p>
+        <div class="contact-methods"><a href="tel:0986459136"><span>☎</span><div><small>HOTLINE</small><strong>0986.459.136</strong></div></a><a href="https://zalo.me/0986459136" target="_blank" rel="noopener"><span>Z</span><div><small>NHẮN ZALO NGAY</small><strong>Trao đổi trực tiếp với tư vấn viên</strong></div></a><a href="https://maps.app.goo.gl/2btq21QckCgpPGDLA" target="_blank" rel="noopener"><span>⌖</span><div><small>CHỈ ĐƯỜNG MAPS</small><strong>766 Đ. Dương Tự Minh, Quan Triều, Thái Nguyên</strong></div></a></div>
+      </div>
+      <form class="lead-form" id="leadForm"><div class="form-heading"><span>ĐĂNG KÝ TƯ VẤN</span><h3>Nhận khảo sát mái miễn phí</h3><p>Để lại thông tin, chúng tôi sẽ tiếp nhận nhu cầu của bạn.</p></div><label>Họ và tên<input name="name" required placeholder="Nhập họ tên" autocomplete="name"/></label><label>Số điện thoại<input name="phone" type="tel" required placeholder="Nhập số điện thoại" autocomplete="tel"/></label><label>Nhu cầu<select name="need"><option>Điện mặt trời hộ gia đình</option><option>Điện mặt trời nhà trọ</option><option>Điện mặt trời nhà xưởng</option><option>Hệ thống có pin lưu trữ</option><option>Khác</option></select></label><label>Thông tin thêm<textarea name="note" rows="3" placeholder="Hóa đơn điện, diện tích mái, khu vực lắp đặt..."></textarea></label><button type="submit" class="btn btn-gold form-submit">GỬI YÊU CẦU QUA ZALO <span>↗</span></button><p class="form-status" data-form-status aria-live="polite"></p></form>
     </div></section>
-
-    {posts.length > 0 && <section class="section"><div class="container"><div class="section-heading section-heading-row"><div><div class="section-kicker">Kiến thức điện mặt trời</div><h2>Thông tin hữu ích trước khi đầu tư</h2></div><a class="text-link" href="/blog/">Xem tất cả bài viết →</a></div><div class="post-grid">{posts.map((post) => <article class="post-card"><a href={`/blog/${post.data.slug}/`}><img src={post.data.cover ?? '/images/post-default.jpg'} alt={post.data.title} loading="lazy"/><div class="post-content"><span>{post.data.category} · {post.data.pubDate.toLocaleDateString('vi-VN')}</span><h3>{post.data.title}</h3><p>{post.data.description}</p><b>Đọc bài viết →</b></div></a></article>)}</div></div></section>}
   </main>
-  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+  <script>
+    const billRange = document.querySelector('#billRange');
+    const billValue = document.querySelector('#billValue');
+    const usageButtons = [...document.querySelectorAll('[data-usage]')];
+    let usage = 'low';
+    const fmt = (n) => Math.round(n).toLocaleString('vi-VN');
+    function updateCalculator(){
+      const bill = Number(billRange?.value || 3000000);
+      const kw = Math.max(2, Math.round((bill / 3000000 * 7) * (usage === 'high' ? 1.12 : 1)));
+      const kwh = Math.round(kw * 108);
+      const saving = Math.round(bill * (usage === 'high' ? .8 : .72));
+      const area = Math.round(kw * 5);
+      if(billValue) billValue.textContent = fmt(bill) + ' đ';
+      document.querySelector('#calcKw').textContent = kw + ' kWp';
+      document.querySelector('#calcSaving').textContent = '~' + (saving/1000000).toLocaleString('vi-VN',{maximumFractionDigits:1}) + ' triệu đ';
+      document.querySelector('#calcKwh').textContent = '~' + fmt(kwh) + ' kWh';
+      document.querySelector('#calcArea').textContent = '~' + fmt(area) + ' m²';
+      document.querySelector('#calcMode').textContent = usage === 'high' ? 'Kinh doanh' : 'Hộ gia đình';
+    }
+    billRange?.addEventListener('input', updateCalculator);
+    usageButtons.forEach(button => button.addEventListener('click', () => {
+      usage = button.dataset.usage;
+      usageButtons.forEach(item => { const active = item === button; item.classList.toggle('is-active',active); item.setAttribute('aria-pressed',String(active)); });
+      updateCalculator();
+    }));
+    updateCalculator();
+  </script>
 </BaseLayout>
