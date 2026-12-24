@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const projects = (await getCollection('projects', ({ data }) => !data.draft));
+---
+<BaseLayout title="Dự án điện mặt trời | Điện mặt trời Phía Bắc" description="Một số công trình điện mặt trời do Điện mặt trời Phía Bắc triển khai. Thông tin dự án được cập nhật sau khi xác nhận với khách hàng.">
+  <main class="inner-page">
+    <section class="inner-hero"><div class="container"><div class="section-kicker section-kicker-light">Công trình đã triển khai</div><h1>Dự án điện mặt trời</h1><p>Thông tin công trình, công suất và hình ảnh thực tế được cập nhật minh bạch sau khi có xác nhận.</p></div></section>
+    <section class="section"><div class="container">
+      {projects.length ? <div class="post-grid">{projects.map((project) => <article class="post-card"><a href={`/du-an/${project.id}/`}><img src={project.data.cover ?? '/images/logo-phia-bac.png'} alt={project.data.title}/><div class="post-content"><span>{project.data.location} · {project.data.capacity ?? 'Thông số theo hồ sơ'}</span><h2>{project.data.title}</h2><p>{project.data.description}</p><b>Xem chi tiết →</b></div></a></article>)}</div> : <div class="empty-projects"><h2>Thông tin công trình đang được cập nhật</h2><p>Chúng tôi sẽ đăng tải hình ảnh và thông số các dự án đã được khách hàng cho phép công bố. Trong thời gian này, vui lòng liên hệ để được tư vấn về công trình của bạn.</p><a class="btn btn-dark" href="/#contact">Liên hệ tư vấn →</a></div>}
+    </div></section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,1 @@
+Bản xem trước giao diện tĩnh. Mở index.html bằng trình duyệt. Đây không phải bản build Astro dùng để xuất bản. Ảnh minh họa cần thay bằng ảnh công trình thật trước khi đưa website chính thức lên mạng.

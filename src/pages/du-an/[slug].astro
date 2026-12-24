@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { slug: project.data.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<BaseLayout title={`${project.data.title} | Điện mặt trời Phía Bắc`} description={project.data.description} image={project.data.cover}>
+  <main class="article-page"><header class="article-hero"><div class="container"><a class="back-link" href="/du-an/">← Tất cả dự án</a><div class="section-kicker section-kicker-light">Công trình thực tế</div><h1>{project.data.title}</h1><p>{project.data.location} · {project.data.capacity ?? ''}</p></div></header><article class="article-body container"><img class="article-cover" src={project.data.cover ?? '/images/logo-phia-bac.png'} alt={project.data.title}/><div class="prose"><p>{project.data.description}</p><Content /></div><div class="article-cta"><h2>Cần tư vấn cho công trình của bạn?</h2><p>Liên hệ để trao đổi nhu cầu và lịch khảo sát.</p><a class="btn btn-gold" href="/#contact">Liên hệ tư vấn →</a></div></article></main>
+</BaseLayout>

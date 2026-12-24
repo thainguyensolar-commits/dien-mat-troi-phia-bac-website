@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+<BaseLayout title="Quy trình thi công điện mặt trời | Điện mặt trời Phía Bắc" description="Quy trình tư vấn, khảo sát, thiết kế, báo giá, thi công, kiểm tra và bàn giao hệ thống điện mặt trời.">
+  <main><section class="inner-hero"><div class="container"><div class="section-kicker section-kicker-light">Quy trình thực hiện</div><h1>Từ khảo sát đến bàn giao hệ thống</h1><p>Thống nhất phương án và phạm vi công việc trước khi thi công.</p></div></section><section class="section section-light"><div class="container"><div class="process-grid">{site.process.map((step)=><article class="process-step"><span>{step.number}</span><h3>{step.title}</h3><p>{step.description}</p></article>)}</div></div></section></main>
+</BaseLayout>
