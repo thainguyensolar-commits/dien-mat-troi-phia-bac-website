@@ -80,16 +80,22 @@ const schema = {
         event.preventDefault();
         const form = event.currentTarget;
         const values = new FormData(form);
-        const message = `Xin tư vấn điện mặt trời.%0AHọ tên: ${encodeURIComponent(values.get('name'))}%0ASố điện thoại: ${encodeURIComponent(values.get('phone'))}%0ANhu cầu: ${encodeURIComponent(values.get('need'))}%0AGhi chú: ${encodeURIComponent(values.get('note') || 'Chưa có')}`;
+        const message = [
+          'Xin tư vấn điện mặt trời.',
+          `Họ tên: ${values.get('name')}`,
+          `Số điện thoại: ${values.get('phone')}`,
+          `Nhu cầu: ${values.get('need')}`,
+          `Ghi chú: ${values.get('note') || 'Chưa có'}`
+        ].join('\n');
+        const zaloWindow = window.open('https://zalo.me/0986459136', '_blank');
+        const status = form.querySelector('[data-form-status]');
         try {
-          await navigator.clipboard.writeText(decodeURIComponent(message.replaceAll('%0A', '\n')));
-          const status = form.querySelector('[data-form-status]');
-          if (status) status.textContent = 'Đã sao chép nội dung yêu cầu. Zalo sẽ mở để bạn dán và gửi tin nhắn.';
+          await navigator.clipboard.writeText(message);
+          if (status) status.textContent = 'Đã sao chép nội dung yêu cầu. Hãy dán vào khung chat Zalo vừa mở để gửi.';
         } catch {
-          const status = form.querySelector('[data-form-status]');
-          if (status) status.textContent = 'Zalo sẽ mở. Vui lòng gửi thông tin bạn vừa nhập trong khung chat.';
+          if (status) status.textContent = 'Zalo đã được mở. Vui lòng gửi thông tin bạn vừa nhập trong khung chat.';
         }
-        window.open('https://zalo.me/0986459136', '_blank', 'noopener');
+        if (!zaloWindow && status) status.textContent += ' Nếu trình duyệt chặn cửa sổ mới, hãy bấm nút Zalo nổi trên trang.';
       });
     </script>
   </body>
