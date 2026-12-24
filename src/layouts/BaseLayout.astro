@@ -3,6 +3,7 @@ const { title = 'Điện mặt trời Phía Bắc', description = 'Tư vấn, th
 const siteOrigin = Astro.site ?? new URL('https://dienmattroiphiabac.com');
 const canonicalUrl = canonical ?? new URL(Astro.url.pathname, siteOrigin).toString();
 import '../styles/global.css';
+import '../styles/redesign.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
@@ -18,12 +19,7 @@ const schema = {
   description: site.company.description,
   hasMap: site.company.map,
   slogan: site.company.slogan,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '766 Dương Tự Minh, phường Quan Triều',
-    addressLocality: 'Thái Nguyên',
-    addressCountry: 'VN'
-  },
+  address: { '@type': 'PostalAddress', streetAddress: '766 Dương Tự Minh, phường Quan Triều', addressLocality: 'Thái Nguyên', addressCountry: 'VN' },
   areaServed: site.serviceAreas.map((name) => ({ '@type': 'AdministrativeArea', name })),
   sameAs: [site.company.facebook, site.company.youtube, 'https://www.tiktok.com/@tne_media']
 };
@@ -33,7 +29,7 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#145a3a" />
+    <meta name="theme-color" content="#0d4932" />
     <meta name="description" content={description} />
     <meta name="robots" content="index,follow,max-image-preview:large" />
     <link rel="canonical" href={canonicalUrl} />
@@ -52,7 +48,7 @@ const schema = {
     <title>{title}</title>
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
-  <body style={`--brand-primary: ${theme.primaryColor}; --base-font-size: ${theme.fontSizeBase}px; --hero-heading-size: ${theme.headingSize}px; --section-space: ${theme.sectionSpacing}px; --content-width: ${theme.containerWidth}px;`}>
+  <body>
     {!hideChrome && <Header />}
     <slot />
     {!hideChrome && <Footer />}
@@ -67,8 +63,13 @@ const schema = {
       window.addEventListener('scroll', () => backTop?.classList.toggle('is-visible', window.scrollY > 480), { passive: true });
       backTop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
       document.querySelectorAll('[data-menu-toggle]').forEach((button) => button.addEventListener('click', () => {
-        document.querySelector('[data-mobile-menu]')?.classList.toggle('is-open');
-        button.setAttribute('aria-expanded', document.querySelector('[data-mobile-menu]')?.classList.contains('is-open') ? 'true' : 'false');
+        const menu = document.querySelector('[data-mobile-menu]');
+        menu?.classList.toggle('is-open');
+        button.setAttribute('aria-expanded', menu?.classList.contains('is-open') ? 'true' : 'false');
+      }));
+      document.querySelectorAll('[data-mobile-menu] a').forEach((link) => link.addEventListener('click', () => {
+        document.querySelector('[data-mobile-menu]')?.classList.remove('is-open');
+        document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false');
       }));
       document.querySelectorAll('[data-faq-button]').forEach((button) => button.addEventListener('click', () => {
         const item = button.closest('.faq-item');
@@ -80,21 +81,11 @@ const schema = {
         event.preventDefault();
         const form = event.currentTarget;
         const values = new FormData(form);
-        const message = [
-          'Xin tư vấn điện mặt trời.',
-          `Họ tên: ${values.get('name')}`,
-          `Số điện thoại: ${values.get('phone')}`,
-          `Nhu cầu: ${values.get('need')}`,
-          `Ghi chú: ${values.get('note') || 'Chưa có'}`
-        ].join('\n');
+        const message = ['Xin tư vấn điện mặt trời.', `Họ tên: ${values.get('name')}`, `Số điện thoại: ${values.get('phone')}`, `Nhu cầu: ${values.get('need')}`, `Ghi chú: ${values.get('note') || 'Chưa có'}`].join('\n');
         const zaloWindow = window.open('https://zalo.me/0986459136', '_blank');
         const status = form.querySelector('[data-form-status]');
-        try {
-          await navigator.clipboard.writeText(message);
-          if (status) status.textContent = 'Đã sao chép nội dung yêu cầu. Hãy dán vào khung chat Zalo vừa mở để gửi.';
-        } catch {
-          if (status) status.textContent = 'Zalo đã được mở. Vui lòng gửi thông tin bạn vừa nhập trong khung chat.';
-        }
+        try { await navigator.clipboard.writeText(message); if (status) status.textContent = 'Đã sao chép nội dung yêu cầu. Hãy dán vào khung chat Zalo vừa mở để gửi.'; }
+        catch { if (status) status.textContent = 'Zalo đã được mở. Vui lòng gửi thông tin bạn vừa nhập trong khung chat.'; }
         if (!zaloWindow && status) status.textContent += ' Nếu trình duyệt chặn cửa sổ mới, hãy bấm nút Zalo nổi trên trang.';
       });
     </script>
