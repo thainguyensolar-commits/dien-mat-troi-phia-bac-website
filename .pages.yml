@@ -1,0 +1,155 @@
+media:
+  - name: uploads
+    label: Hình ảnh tải lên
+    input: public/uploads
+    output: /uploads
+    categories: [image, document]
+    rename: safe
+    maxsize: 8MB
+
+content:
+  - name: site
+    label: Nội dung website
+    type: file
+    path: src/data/site.json
+    format: json
+    fields:
+      - name: company
+        label: Thông tin công ty
+        type: object
+        fields:
+          - { name: name, label: Tên pháp lý, type: string }
+          - { name: brand, label: Tên thương hiệu, type: string }
+          - { name: slogan, label: Slogan, type: string }
+          - { name: phone, label: Hotline hiển thị, type: string }
+          - { name: phoneRaw, label: Hotline dạng số, type: string }
+          - { name: address, label: Địa chỉ, type: text }
+          - { name: website, label: Website, type: string }
+          - { name: description, label: Mô tả công ty, type: text }
+          - { name: zalo, label: Link Zalo, type: string }
+          - { name: facebook, label: Link Facebook, type: string }
+          - { name: youtube, label: Link YouTube, type: string }
+          - { name: map, label: Link Google Maps, type: string }
+      - name: hero
+        label: Banner trang chủ
+        type: object
+        fields:
+          - { name: eyebrow, label: Dòng giới thiệu, type: string }
+          - { name: title, label: Tiêu đề (cho phép HTML em), type: string }
+          - { name: description, label: Mô tả, type: text }
+          - { name: image, label: Ảnh nền, type: string }
+          - { name: primaryLabel, label: Nút chính, type: string }
+          - { name: secondaryLabel, label: Nút phụ, type: string }
+      - name: about
+        label: Giới thiệu
+        type: object
+        fields:
+          - { name: eyebrow, label: Nhãn, type: string }
+          - { name: title, label: Tiêu đề, type: string }
+          - { name: body, label: Nội dung 1, type: text }
+          - { name: body2, label: Nội dung 2, type: text }
+          - { name: image, label: Ảnh, type: string }
+          - { name: imageAlt, label: Mô tả ảnh, type: string }
+      - name: trust
+        label: Các điểm nổi bật
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Tiêu đề, type: string }
+          - { name: label, label: Mô tả, type: string }
+      - name: solutions
+        label: Giải pháp
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Tên giải pháp, type: string }
+          - { name: description, label: Mô tả, type: text }
+          - { name: image, label: Ảnh, type: string }
+          - { name: alt, label: Mô tả ảnh, type: string }
+      - name: products
+        label: Sản phẩm và thiết bị
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Tên thiết bị, type: string }
+          - { name: description, label: Mô tả, type: text }
+          - { name: image, label: Ảnh, type: string }
+      - name: packages
+        label: Combo tham khảo
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Mã combo, type: string }
+          - { name: title, label: Tên combo, type: string }
+          - { name: bill, label: Hóa đơn tham khảo, type: string }
+          - { name: production, label: Sản lượng tham khảo, type: string }
+          - { name: price, label: Giá tham khảo, type: string }
+          - { name: note, label: Ghi chú, type: text }
+          - { name: featured, label: Đánh dấu nổi bật, type: boolean }
+      - name: benefits
+        label: Lợi ích
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Tiêu đề, type: string }
+          - { name: description, label: Mô tả, type: text }
+      - name: process
+        label: Quy trình thực hiện
+        type: object
+        list: true
+        fields:
+          - { name: number, label: Số thứ tự, type: string }
+          - { name: title, label: Tên bước, type: string }
+          - { name: description, label: Mô tả, type: text }
+      - name: faqs
+        label: Câu hỏi thường gặp
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Câu hỏi, type: string }
+          - { name: answer, label: Câu trả lời, type: rich-text }
+      - name: serviceAreas
+        label: Khu vực phục vụ
+        type: string
+        list: true
+
+  - name: posts
+    label: Bài viết kiến thức
+    type: collection
+    path: src/content/posts
+    format: yaml-frontmatter
+    filename: "{slug}.md"
+    view:
+      fields: [title, category, pubDate, draft]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - { name: title, label: Tiêu đề bài viết, type: string, required: true }
+      - { name: description, label: Mô tả SEO, type: text, required: true }
+      - { name: pubDate, label: Ngày đăng, type: date, required: true }
+      - { name: slug, label: Đường dẫn (slug), type: string, required: true, pattern: "^[a-z0-9-]+$" }
+      - { name: category, label: Chuyên mục, type: string }
+      - { name: cover, label: Ảnh đại diện, type: image }
+      - { name: draft, label: Bản nháp, type: boolean, default: false }
+      - { name: body, label: Nội dung bài viết, type: rich-text }
+
+  - name: projects
+    label: Dự án thực tế
+    type: collection
+    path: src/content/projects
+    format: yaml-frontmatter
+    filename: "{slug}.md"
+    fields:
+      - { name: title, label: Tên dự án, type: string }
+      - { name: slug, label: Đường dẫn (slug), type: string, pattern: "^[a-z0-9-]+$" }
+      - { name: location, label: Địa điểm, type: string }
+      - { name: capacity, label: Công suất, type: string }
+      - { name: cover, label: Ảnh đại diện, type: image }
+      - { name: description, label: Mô tả, type: text }
+      - { name: draft, label: Bản nháp, type: boolean, default: true }
+      - { name: body, label: Nội dung, type: rich-text }
+
+settings:
+  content:
+    merge: true
