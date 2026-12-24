@@ -1,7 +1,7 @@
 {
   "primaryColor": "#145a3a",
-  "fontSizeBase": 14,
-  "headingSize": 70,
-  "sectionSpacing": 88,
-  "containerWidth": 1180
+  "fontSizeBase": 16,
+  "headingSize": 58,
+  "sectionSpacing": 76,
+  "containerWidth": 1200
 }
