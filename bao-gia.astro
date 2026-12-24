@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+<BaseLayout title="Báo giá điện mặt trời tham khảo | Điện mặt trời Phía Bắc" description="Các mức đầu tư tham khảo theo hóa đơn điện. Báo giá chính thức được lập sau khi khảo sát công trình và chốt cấu hình thiết bị.">
+  <main><section class="inner-hero"><div class="container"><div class="section-kicker section-kicker-light">Chi phí & phương án đầu tư</div><h1>Tham khảo ngân sách trước khi khảo sát</h1><p>Giá cuối cùng phụ thuộc cấu hình, thiết bị, hiện trạng mái, vật tư và phạm vi thi công.</p></div></section><section class="section section-light"><div class="container"><div class="package-grid">{site.packages.map((item)=><article class:list={['package-card',item.featured && 'is-featured']}><div class="package-top"><span>{item.name}</span>{item.featured && <b>Tham khảo phổ biến</b>}</div><h3>{item.title}</h3><div class="package-price">{item.price}</div><div class="package-details"><div><span>Hóa đơn điện</span><strong>{item.bill}</strong></div><div><span>Sản lượng</span><strong>{item.production}</strong></div></div><p>{item.note}</p><a class="btn btn-package" href="/#contact">Nhận báo giá theo công trình →</a></article>)}</div><p class="disclaimer">Thông tin tham khảo, không phải báo giá chính thức hoặc cam kết sản lượng. Cần xác nhận lại giá, thiết bị, phạm vi thi công và chính sách tại thời điểm phát hành báo giá.</p></div></section></main>
+</BaseLayout>
