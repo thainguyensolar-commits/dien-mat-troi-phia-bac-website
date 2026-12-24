@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title="Kiến thức điện mặt trời | Điện mặt trời Phía Bắc" description="Bài viết tư vấn, hướng dẫn và giải đáp thắc mắc về hệ thống điện mặt trời cho hộ gia đình, nhà trọ và doanh nghiệp.">
+  <main class="inner-page"><section class="inner-hero"><div class="container"><div class="section-kicker section-kicker-light">Góc kiến thức</div><h1>Hiểu đúng trước khi đầu tư điện mặt trời</h1><p>Thông tin thực tế về cấu hình, pin lưu trữ, chi phí, vận hành và bảo dưỡng hệ thống.</p></div></section><section class="section"><div class="container"><div class="post-grid">{posts.map((post) => <article class="post-card"><a href={`/blog/${post.data.slug}/`}><img src={post.data.cover ?? '/images/post-default.jpg'} alt={post.data.title} loading="lazy"/><div class="post-content"><span>{post.data.category} · {post.data.pubDate.toLocaleDateString('vi-VN')}</span><h2>{post.data.title}</h2><p>{post.data.description}</p><b>Đọc bài viết →</b></div></a></article>)}</div></div></section></main>
+</BaseLayout>

@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+<BaseLayout title="Giới thiệu Điện mặt trời Phía Bắc | Công ty TNHH Công nghệ Năng lượng Phía Bắc" description="Tìm hiểu Điện mặt trời Phía Bắc, đơn vị tư vấn, thiết kế và thi công giải pháp điện mặt trời tại Thái Nguyên và khu vực lân cận.">
+  <main><section class="inner-hero"><div class="container"><div class="section-kicker section-kicker-light">Về chúng tôi</div><h1>{site.company.brand}</h1><p>{site.company.description}</p></div></section><section class="section"><div class="container about-grid"><img class="standalone-photo" src={site.about.image} alt={site.about.imageAlt}/><div class="prose"><h2>{site.about.title}</h2><p>{site.about.body}</p><p>{site.about.body2}</p><h2>Nguyên tắc tư vấn</h2><ul><li>Đánh giá hóa đơn điện và thời gian sử dụng điện.</li><li>Khảo sát điều kiện mái, bóng che và phụ tải.</li><li>Giải thích rõ cấu hình, chi phí và điều kiện bảo hành.</li><li>Không cam kết sản lượng hoặc thời gian hoàn vốn khi chưa có dữ liệu khảo sát.</li></ul><a class="btn btn-dark" href="/#contact">Liên hệ với chúng tôi →</a></div></div></section></main>
+</BaseLayout>

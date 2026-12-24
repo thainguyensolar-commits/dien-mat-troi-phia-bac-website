@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<BaseLayout title={`${post.data.title} | Điện mặt trời Phía Bắc`} description={post.data.description} image={post.data.cover}>
+  <main class="article-page"><header class="article-hero"><div class="container"><a class="back-link" href="/blog/">← Tất cả bài viết</a><div class="section-kicker section-kicker-light">{post.data.category}</div><h1>{post.data.title}</h1><p>{post.data.description}</p><small>Cập nhật: {post.data.pubDate.toLocaleDateString('vi-VN')}</small></div></header><article class="article-body container"><img class="article-cover" src={post.data.cover ?? '/images/post-default.jpg'} alt={post.data.title}/><div class="prose"><Content /></div><div class="article-cta"><h2>Cần tư vấn theo công trình thực tế?</h2><p>Gửi hóa đơn điện và thông tin mái nhà để được trao đổi phương án sơ bộ.</p><a class="btn btn-gold" href="/#contact">Liên hệ tư vấn →</a></div></article></main>
+</BaseLayout>
