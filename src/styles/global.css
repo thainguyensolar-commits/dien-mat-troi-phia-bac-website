@@ -14,3 +14,87 @@ body{font-size:var(--base-font-size,14px)}
 .container{width:min(var(--content-width,1180px),calc(100% - 44px))}
 .section{padding:var(--section-space,88px) 0}
 .hero h1{font-size:clamp(36px,5.4vw,min(var(--hero-heading-size,70px),70px))}
+
+
+/* Brand-aligned palette and balanced website typography */
+:root{
+  --green:#145a3a;
+  --green-dark:#0d3e29;
+  --green-mid:#24734b;
+  --red:#b92f2e;
+  --gold:#d9b653;
+  --ink:#24332a;
+  --muted:#66736b;
+  --paper:#f6f8f4;
+  --line:#e5eae4;
+}
+body{font-size:16px;line-height:1.7}
+.topbar{font-size:12px}
+.main-nav{font-size:14px;gap:25px}
+.nav-cta{font-size:13px}
+.brand strong{font-size:13px}
+.brand b{font-size:22px}
+.brand small{font-size:9px}
+.hero h1{font-size:clamp(38px,4.8vw,58px);line-height:1.13;letter-spacing:-1.7px}
+.hero-content>p{font-size:17px;line-height:1.7}
+.btn{font-size:14px;padding:15px 23px}
+.eyebrow,.section-kicker{font-size:11px;letter-spacing:1.5px}
+.trust-item strong{font-size:17px}
+.trust-item span{font-size:12px}
+.about-copy h2,.section-heading h2,.project-grid h2,.faq-layout h2,.contact-copy h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.7px}
+.about-copy>p,.project-grid p,.service-area-wrap p{font-size:15px}
+.about-points span{font-size:13px}
+.section-heading>p{font-size:14px}
+.solution-body h3,.product-card h3{font-size:17px}
+.solution-body p,.product-card p{font-size:13px}
+.solution-body a{font-size:12px}
+.package-top>span{font-size:11px}
+.package-top>b{font-size:10px}
+.package-card h3{font-size:21px}
+.package-price{font-size:26px}
+.package-details div{font-size:13px}
+.package-card>p{font-size:13px}
+.disclaimer{font-size:12px}
+.benefit-card h3{font-size:15px}
+.benefit-card p{font-size:13px}
+.process-step>span{font-size:27px}
+.process-step h3{font-size:14px}
+.process-step p{font-size:12px}
+.faq-item button{font-size:14px}
+.faq-answer p{font-size:13px}
+.contact-copy>p{font-size:14px}
+.contact-methods small{font-size:11px}
+.contact-methods strong{font-size:14px}
+.form-heading h3{font-size:23px}
+.form-heading p,.lead-form label{font-size:12px}
+.lead-form input,.lead-form select,.lead-form textarea{font-size:13px}
+.footer-grid h3{font-size:13px}
+.footer-brand>p,.footer-grid>div>p,.footer-grid>div:not(:first-child)>a{font-size:12px}
+.post-content h2,.post-content h3{font-size:17px}
+.post-content p{font-size:12px}
+.post-content>span,.post-content>b{font-size:11px}
+.prose{font-size:16px}
+.prose h2{font-size:26px}
+.prose h3{font-size:20px}
+@media(max-width:760px){
+  body{font-size:15px}
+  .main-nav{font-size:14px}
+  .hero h1{font-size:clamp(34px,9vw,42px);letter-spacing:-1px}
+  .hero-content>p{font-size:15px}
+  .btn{font-size:13px}
+  .trust-item strong{font-size:14px}
+  .trust-item span{font-size:10px}
+  .about-copy h2,.section-heading h2,.project-grid h2,.faq-layout h2,.contact-copy h2{font-size:28px}
+  .about-copy>p,.project-grid p,.service-area-wrap p{font-size:14px}
+  .about-points span{font-size:11px}
+  .section-heading>p{font-size:12px}
+  .solution-body h3,.product-card h3{font-size:13px}
+  .solution-body p,.product-card p{font-size:11px}
+  .package-card h3{font-size:19px}
+  .benefit-card h3{font-size:12px}
+  .benefit-card p{font-size:10px}
+  .process-step h3{font-size:12px}
+  .process-step p{font-size:10px}
+  .faq-item button{font-size:12px}
+  .post-content h2,.post-content h3{font-size:13px}
+}
