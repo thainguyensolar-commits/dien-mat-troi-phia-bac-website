@@ -1,7 +1,0 @@
----
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import site from '../../data/site.json';
----
-<BaseLayout title="Giải pháp điện mặt trời | Điện mặt trời Phía Bắc" description="Các giải pháp điện mặt trời cho hộ gia đình, nhà trọ, cửa hàng, doanh nghiệp và nhà xưởng.">
-  <main><section class="inner-hero"><div class="container"><div class="section-kicker section-kicker-light">Giải pháp</div><h1>Điện mặt trời theo nhu cầu sử dụng</h1><p>Tư vấn theo hiện trạng công trình, hóa đơn điện, thời điểm sử dụng và ngân sách.</p></div></section><section class="section section-light"><div class="container"><div class="solution-grid">{site.solutions.map((item,i)=><article class="solution-card"><div class="solution-image"><img src={item.image} alt={item.alt}/><span>0{i+1}</span></div><div class="solution-body"><h3>{item.title}</h3><p>{item.description}</p><a href="/#contact">Yêu cầu tư vấn ↗</a></div></article>)}</div></div></section><section class="section"><div class="container content-narrow prose"><h2>Chọn giải pháp cần bắt đầu từ đâu?</h2><p>Hãy chuẩn bị hóa đơn điện, ảnh mái nhà, thông tin thiết bị sử dụng và nhu cầu dự phòng khi mất điện. Đội ngũ tư vấn sẽ trao đổi phương án sơ bộ và hẹn khảo sát khi cần.</p><a class="btn btn-dark" href="/#contact">Đăng ký khảo sát →</a></div></section></main>
-</BaseLayout>
